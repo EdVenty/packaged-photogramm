@@ -45,10 +45,11 @@ RUN git clone --depth 1 --branch v1.7.1 https://github.com/jlblancoc/nanoflann.g
 RUN git clone https://github.com/cdcseacave/VCG.git /src/vcglib \
  && git -C /src/vcglib checkout --detach 658ba36d0a5666650da6e066b4794efc5a463407
 
-# Try the release's JPEG XL fallback when libjxl is unavailable.
+# Ubuntu 22.04 lacks libjxl and OpenCV's JPEG XL encoder flags.
 RUN git clone --recurse-submodules --branch ${OPENMVS_BRANCH} ${OPENMVS_REPO} /src/openMVS \
  && if [ "${OPENMVS_BRANCH}" = v2.4.0 ]; then \
       sed -i 's/REQUIRED IMPORTED_TARGET/IMPORTED_TARGET/' /src/openMVS/libs/IO/CMakeLists.txt; \
+      sed -i '/if (ext == "\.jxl") {/,/} else/d' /src/openMVS/libs/Common/Types.inl; \
     fi \
  && cmake -S /src/openMVS -B /src/openMVS_build -DCMAKE_BUILD_TYPE=Release \
         -DOpenMVS_USE_CUDA=ON -DCMAKE_LIBRARY_PATH=/usr/local/cuda/lib64/stubs/ \
