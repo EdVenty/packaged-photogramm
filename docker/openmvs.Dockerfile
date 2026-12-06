@@ -12,7 +12,7 @@ RUN apt-get update && apt-get install -yq --no-install-recommends \
         build-essential git cmake ca-certificates python3 python3-dev \
         libpng-dev libjpeg-dev libtiff-dev libglu1-mesa-dev libglew-dev libglfw3-dev \
         libboost-iostreams-dev libboost-program-options-dev libboost-system-dev \
-        libboost-serialization-dev libboost-thread-dev libopencv-dev \
+        libboost-exception-dev libboost-serialization-dev libboost-thread-dev libopencv-dev \
         libgmp-dev libmpfr-dev zlib1g-dev \
  && rm -rf /var/lib/apt/lists/*
 
