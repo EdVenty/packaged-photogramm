@@ -26,6 +26,15 @@ RUN git clone --depth 1 --branch ${CGAL_VERSION} https://github.com/cgal/cgal /s
  && cmake -S /src/cgal -B /src/cgal_build && cmake --build /src/cgal_build --target install \
  && rm -rf /src/cgal /src/cgal_build
 
+# OpenMVS develop requires CMake >= 3.24; Ubuntu 22.04 ships 3.22.
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends python3-venv \
+ && python3 -m venv /opt/cmake \
+ && /opt/cmake/bin/python -m pip install --no-cache-dir cmake==3.31.6 \
+ && rm -rf /var/lib/apt/lists/*
+ENV PATH="/opt/cmake/bin:${PATH}"
+RUN cmake --version
+
 RUN git clone --recurse-submodules --branch ${OPENMVS_BRANCH} ${OPENMVS_REPO} /src/openMVS \
  && cmake -S /src/openMVS -B /src/openMVS_build -DCMAKE_BUILD_TYPE=Release \
         -DOpenMVS_USE_CUDA=ON -DCMAKE_LIBRARY_PATH=/usr/local/cuda/lib64/stubs/ \
