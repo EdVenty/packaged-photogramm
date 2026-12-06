@@ -87,7 +87,7 @@ services:
       dockerfile: docker/openmvs.Dockerfile
       args:
         CUDA_ARCHITECTURES: ${CUDA_ARCHITECTURES:-75;80;86;89}
-        OPENMVS_BRANCH: ${OPENMVS_BRANCH:-develop}
+        OPENMVS_BRANCH: ${OPENMVS_BRANCH:-v2.4.0}
     image: photogramm/worker-mvs:latest
     environment:
       <<: *worker-env
