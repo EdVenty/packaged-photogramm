@@ -107,7 +107,7 @@ class TransferScreen(ModalScreen[bool]):
     def __init__(self, title: str, task):
         super().__init__()
         self.title_text = title
-        self.task = task  # callable(progress_cb, log_cb) -> str (result message)
+        self._transfer = task  # callable(progress_cb, log_cb) -> str (result message)
         self._last = 0.0
 
     def compose(self) -> ComposeResult:
@@ -140,7 +140,7 @@ class TransferScreen(ModalScreen[bool]):
     def _run(self) -> None:
         ok = True
         try:
-            msg = self.task(self._progress, self._log)
+            msg = self._transfer(self._progress, self._log)
         except (ApiError, OSError, zipfile.BadZipFile) as e:
             ok, msg = False, f"Ошибка: {e}"
         self.app.call_from_thread(self._finish, ok, msg)
