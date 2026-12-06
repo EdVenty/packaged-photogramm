@@ -35,6 +35,12 @@ RUN apt-get update \
 ENV PATH="/opt/cmake/bin:${PATH}"
 RUN cmake --version
 
+# OpenMVS requires the nanoflann CMake package and a recent header.
+RUN git clone --depth 1 --branch v1.7.1 https://github.com/jlblancoc/nanoflann.git /src/nanoflann \
+ && cmake -S /src/nanoflann -B /src/nanoflann_build -DNANOFLANN_BUILD_EXAMPLES=OFF -DNANOFLANN_BUILD_TESTS=OFF \
+ && cmake --install /src/nanoflann_build \
+ && rm -rf /src/nanoflann /src/nanoflann_build
+
 RUN git clone --recurse-submodules --branch ${OPENMVS_BRANCH} ${OPENMVS_REPO} /src/openMVS \
  && cmake -S /src/openMVS -B /src/openMVS_build -DCMAKE_BUILD_TYPE=Release \
         -DOpenMVS_USE_CUDA=ON -DCMAKE_LIBRARY_PATH=/usr/local/cuda/lib64/stubs/ \
